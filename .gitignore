@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.Python
+venv/
+.venv/
+env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Medical imaging data — never commit patient scans by default
+*.nii
+*.nii.gz
+*.dcm
+*.dicom
+*.nrrd
+*.mha
+*.mhd
+
+# Dataset archives and generated patient deliverables
+*.zip
+*.7z
+*.tar
+*.gz
+patient_data/
+datasets/
+data/raw/
+outputs/
+results/private/
+reports/patient/
+
+# Secrets and local configuration
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets/
+
+# Logs and caches
+.cache/
+cache/
+logs/
+*.log
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
