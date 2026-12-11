@@ -18,9 +18,9 @@ The project brings together Google Colab notebooks and a Gradio interface for:
 
 The latest flexible Gradio application notebook is:
 
-`application/experimental/Flexible_Medical_AI_Gradio_App_v2_Image_Fix.ipynb`
+`application/medical_ai_app.py` (Python runner)\n\n`application/experimental/Flexible_Medical_AI_Gradio_App_v2_Image_Fix.ipynb` (Colab notebook)
 
-It is intentionally marked **experimental**. The latest notebook received a syntax check and an RGB PNG preview-export smoke test, but the final flexible application still needs end-to-end testing in the target Colab environment for all supported input profiles.
+It is intentionally marked **experimental**. The app remains **experimental**. Its notebook version received a syntax check and an RGB PNG preview-export smoke test, but the consolidated app still needs end-to-end testing for all supported input profiles. The Python runner is an extracted mirror of the notebook's executable cell; CI checks its syntax, not full runtime behavior.
 
 ## Input profiles represented in the application
 
@@ -79,7 +79,7 @@ The application compares the supplied UCSF segmentation masks. It does not gener
 
 For a detailed application walkthrough, see [documentation/User_Manual.md](documentation/User_Manual.md). For environment setup, see [documentation/Installation_Guide.md](documentation/Installation_Guide.md).
 
-## Python source package and tests
+## The source entry point\n\nRun the executable app script with `python application/medical_ai_app.py`. The reusable core utilities are under `src/medical_ai/`; the app script is an extracted runner and still contains its own self-contained processing functions.\n\n## Python source package and tests
 
 Reusable, unit-tested core utilities are available under `src/medical_ai/`:
 
