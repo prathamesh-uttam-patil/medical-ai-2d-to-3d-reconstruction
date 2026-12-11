@@ -79,6 +79,27 @@ The application compares the supplied UCSF segmentation masks. It does not gener
 
 For a detailed application walkthrough, see [documentation/User_Manual.md](documentation/User_Manual.md). For environment setup, see [documentation/Installation_Guide.md](documentation/Installation_Guide.md).
 
+## Python source package and tests
+
+Reusable, unit-tested core utilities are available under `src/medical_ai/`:
+
+- `metrics.py`: Dice, Jaccard and mask-volume calculations.
+- `temporal.py`: temporal change-map codes and voxel counts.
+- `geometry.py`: mask centroid transformed through a 4×4 affine.
+- `io.py`: safe ZIP extraction with path-traversal and symlink checks.
+
+These source utilities form a reusable core layer. The Colab notebooks remain self-contained at this stage; the full Gradio app and notebook pipeline have not yet been refactored to import every helper from this package.
+
+Run the automated suite in Python 3.12+:
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pip install --no-deps -e .
+python -m pytest -q
+```
+
+GitHub Actions runs the same suite on pushes and pull requests. These tests cover the core utilities and notebook file structure; they do **not** replace end-to-end acceptance testing of all four Gradio input profiles.
+
 ## Open notebooks in Google Colab
 
 | Workflow | Notebook |
@@ -113,7 +134,7 @@ Do **not** commit raw medical datasets, patient-specific scan archives, segmenta
 - A second inspected UCSF archive contained only two FLAIR timepoints and a FLAIR subtraction volume, without segmentation masks or the other MRI modalities. That archive supports FLAIR-level image comparison only.
 - Latest flexible application: syntax and preview-export smoke tests completed; end-to-end acceptance testing for all four input profiles remains outstanding.
 
-See [documentation/Technical_Documentation.md](documentation/Technical_Documentation.md) for processing details and known limitations. See [architecture/README.md](architecture/README.md) for the system and processing diagrams, [tests/README.md](tests/README.md) for the acceptance checklist, and [REFERENCES.md](REFERENCES.md) for dataset citations and access terms.
+See [documentation/Technical_Documentation.md](documentation/Technical_Documentation.md) for processing details and known limitations. See [architecture/README.md](architecture/README.md) for the system and processing diagrams, [tests/README.md](tests/README.md) for automated and manual validation details, [results/synthetic_example/](results/synthetic_example/) for illustrative synthetic outputs, and [REFERENCES.md](REFERENCES.md) for dataset citations and access terms.
 
 ## Dependencies
 
@@ -123,7 +144,7 @@ Install with:
 pip install -r requirements.txt
 ```
 
-The notebook runtime may also install dependencies inside Google Colab. Dependency versions are currently unpinned; pin and re-test versions before a reproducible release.
+The direct application and notebook dependencies are pinned in `requirements.txt` for Python 3.12+. Transitive dependencies are still resolved by pip, so this is not a hash-locked environment. The self-contained notebooks also use these direct pins when they need to install missing packages.
 
 ## Privacy and security
 
