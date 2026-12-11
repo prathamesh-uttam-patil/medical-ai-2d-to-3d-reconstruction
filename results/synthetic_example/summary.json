@@ -1,0 +1,68 @@
+{
+  "example_type": "synthetic_illustration",
+  "contains_patient_data": false,
+  "source": "Constructed demonstration counts; not produced from a real MRI scan or patient archive.",
+  "volume_shape": [2, 3, 4],
+  "voxel_spacing_mm": [1.0, 1.0, 1.0],
+  "voxel_volume_cm3": 0.001,
+  "label_metrics": {
+    "tumor_necrosis": {
+      "timepoint1_voxels": 0,
+      "timepoint2_voxels": 0,
+      "dice": null,
+      "jaccard": null
+    },
+    "edema": {
+      "timepoint1_voxels": 6,
+      "timepoint2_voxels": 6,
+      "intersection_voxels": 4,
+      "union_voxels": 8,
+      "timepoint1_volume_cm3": 0.006,
+      "timepoint2_volume_cm3": 0.006,
+      "volume_difference_cm3": 0.0,
+      "dice": 0.666667,
+      "jaccard": 0.5
+    },
+    "enhancing_tumor": {
+      "timepoint1_voxels": 2,
+      "timepoint2_voxels": 3,
+      "intersection_voxels": 2,
+      "union_voxels": 3,
+      "timepoint1_volume_cm3": 0.002,
+      "timepoint2_volume_cm3": 0.003,
+      "volume_difference_cm3": 0.001,
+      "dice": 0.8,
+      "jaccard": 0.666667
+    },
+    "resection_cavity": {
+      "timepoint1_voxels": 3,
+      "timepoint2_voxels": 4,
+      "intersection_voxels": 2,
+      "union_voxels": 5,
+      "timepoint1_volume_cm3": 0.003,
+      "timepoint2_volume_cm3": 0.004,
+      "volume_difference_cm3": 0.001,
+      "dice": 0.571429,
+      "jaccard": 0.4
+    }
+  },
+  "overall_abnormality": {
+    "timepoint1_voxels": 11,
+    "timepoint2_voxels": 13,
+    "intersection_voxels": 8,
+    "union_voxels": 16,
+    "timepoint1_volume_cm3": 0.011,
+    "timepoint2_volume_cm3": 0.013,
+    "volume_difference_cm3": 0.002,
+    "dice": 0.666667,
+    "jaccard": 0.5
+  },
+  "temporal_change_counts": {
+    "neither": 8,
+    "persistent_same_label": 8,
+    "new_abnormality": 5,
+    "resolved_abnormality": 3,
+    "label_transition": 0
+  },
+  "disclaimer": "Synthetic arithmetic example only. Not an actual clinical case, not a model prediction, and not clinical validation."
+}
