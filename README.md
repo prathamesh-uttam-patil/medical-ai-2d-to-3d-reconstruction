@@ -1,6 +1,6 @@
 # Medical AI — 2D-to-3D MRI Reconstruction & Longitudinal Analysis
 
-Research/education prototype exploring volumetric MRI reconstruction, 3D visualization, descriptive segmentation analysis, and longitudinal comparison of supplied MRI segmentation masks.
+Research/education prototype exploring volumetric MRI reconstruction, 3D visualization, descriptive segmentation analysis, and longitudinal comparison of supplied MRI segmentation masks. The current implementation is a computational image-processing workflow, not a trained machine-learning tumor detector or segmentation model.
 
 > **Research-use only. Not a medical device.** This repository does not diagnose disease, recommend treatment, or independently detect/segment tumors. Segmentation metrics are computed from masks supplied by the user; they are not predictions from a trained model.
 
