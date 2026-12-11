@@ -48,6 +48,8 @@ The application compares the supplied UCSF segmentation masks. It does not gener
 ├── application/
 │   └── experimental/
 │       └── Flexible_Medical_AI_Gradio_App_v2_Image_Fix.ipynb
+├── architecture/
+│   └── README.md
 ├── documentation/
 │   ├── Installation_Guide.md
 │   ├── User_Manual.md
@@ -60,6 +62,9 @@ The application compares the supplied UCSF segmentation masks. It does not gener
 │   └── 04_UCSF_Automated_Patient_Report.ipynb
 ├── results/
 │   └── README.md
+├── tests/
+│   └── README.md
+├── REFERENCES.md
 ├── requirements.txt
 └── .gitignore
 ```
@@ -93,11 +98,11 @@ Do **not** commit raw medical datasets, patient-specific scan archives, segmenta
 
 ## Verification status
 
-- UCSF Patient 100001: earlier execution of longitudinal analysis, morphometry, 3D temporal visualization, and report generation was completed.
-- UCSF Patient 100002: the available archive contains timepoint FLAIR scans and a FLAIR subtraction volume, but no segmentation masks or other MRI modalities. Only FLAIR-level image comparison is supported for that archive.
+- One inspected UCSF longitudinal case: earlier execution of temporal analysis, morphometry, 3D temporal visualization, and report generation was completed.
+- A second inspected UCSF archive contained only two FLAIR timepoints and a FLAIR subtraction volume, without segmentation masks or the other MRI modalities. That archive supports FLAIR-level image comparison only.
 - Latest flexible application: syntax and preview-export smoke tests completed; end-to-end acceptance testing for all four input profiles remains outstanding.
 
-See [documentation/Technical_Documentation.md](documentation/Technical_Documentation.md) for processing details and known limitations.
+See [documentation/Technical_Documentation.md](documentation/Technical_Documentation.md) for processing details and known limitations. See [architecture/README.md](architecture/README.md) for the system and processing diagrams, [tests/README.md](tests/README.md) for the acceptance checklist, and [REFERENCES.md](REFERENCES.md) for dataset citations and access terms.
 
 ## Dependencies
 
@@ -113,7 +118,7 @@ The notebook runtime may also install dependencies inside Google Colab. Dependen
 
 - Never commit patient data, identifiable metadata, raw dataset archives, or private clinical reports.
 - Never commit API keys, passwords, access tokens, or local environment files.
-- The notebook may launch a temporary Gradio share link. Treat it as a temporary demo surface, not a secured production deployment. Do not upload sensitive medical data to a public share link.
+- Public Gradio sharing is disabled by default in the experimental application. A temporary public link can be enabled explicitly for approved, de-identified or synthetic demonstrations only; never use it for identifiable or confidential medical data.
 - Use approved, de-identified research data and follow institutional requirements.
 
 ## License
