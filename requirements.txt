@@ -1,0 +1,10 @@
+gradio
+nibabel
+numpy
+pandas
+matplotlib
+plotly
+scipy
+scikit-image
+pillow
+reportlab
