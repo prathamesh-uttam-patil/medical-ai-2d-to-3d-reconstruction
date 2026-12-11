@@ -50,8 +50,7 @@ package of outputs.
                                                                                           Tumor segmentation is not inferred.
 
 3. UCSF file naming
-The longitudinal UCSF profile detects the patient identifier from a file ending in _time1_flair.nii.gz. For
-example, patient 100001 uses names beginning with 100001_. Upload one patient per ZIP.
+The longitudinal UCSF profile detects the case identifier from a file ending in _time1_flair.nii.gz. File names follow the pattern `{ID}_time1_flair.nii.gz`. Upload one case per ZIP and avoid exposing identifiers in screenshots or public examples.
 
                                                                                                           Project documentation • 1
 <PARSED TEXT FOR PAGE: 2 / 4>
@@ -193,7 +192,7 @@ MEDICAL AI / PROJECT DOCUMENTATION
 
 11. Safe use
 The application is a research/educational prototype. It must not be used as a clinical diagnostic or treatment-
-planning system. Use only data that you are authorized to process. The temporary Gradio share link is not a
-secured production service.
+planning system. Use only data that you are authorized to process. The application uses local Gradio access by default. A temporary public Gradio share link is an explicit opt-in and is not a
+secured production service; enable it only for approved, de-identified or synthetic demonstration data.
 
                                                                                               Project documentation • 4
