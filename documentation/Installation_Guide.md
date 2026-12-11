@@ -1,130 +1,92 @@
 # Installation & Setup Guide
 
-<PARSED TEXT FOR PAGE: 1 / 3>
-MEDICAL AI / PROJECT DOCUMENTATION
+**Application:** Medical AI — Flexible MRI Reconstruction & Analysis  
+**Runtime:** Google Colab with a Gradio interface  
+**Current application notebook:** `application/experimental/Flexible_Medical_AI_Gradio_App_v2_Image_Fix.ipynb`
 
-MEDICAL AI
+> This is a research/education prototype, not a clinical diagnostic system. Use only data you are authorized to process. Do not use public Gradio sharing with identifiable or confidential medical data.
 
-Installation & Setup Guide
-Deploy the Colab notebook and launch the Gradio application
+## 1. Prerequisites
 
-    Project                 AI-Driven 2D-to-3D Medical Reconstruction and Intelligent Volumetric Abnormality Mapping
-                            with Temporal Analysis
+- Google account with access to Google Colab.
+- Modern desktop browser and stable internet connection.
+- The current application notebook from this repository.
+- An authorized, de-identified or synthetic MRI input in one of the supported formats.
+- Sufficient runtime memory for the selected volume. A GPU is not required for the current visualization and mask-comparison workflow.
 
-    Application             Medical AI - Flexible MRI Reconstruction & Analysis
+## 2. Open the notebook
 
-    Document date           7 December 2026
+1. Open [Google Colab](https://colab.research.google.com/).
+2. Select **File → Upload notebook**.
+3. Upload `application/experimental/Flexible_Medical_AI_Gradio_App_v2_Image_Fix.ipynb) from this repository.
+4. Confirm that the notebook has an introductory Markdown cell and one main executable cell.
+5. For a clean run, disconnect and delete any prior Colab runtime before launching this version.
 
-1. Purpose
-This guide explains how to open the supplied Medical AI notebook in Google Colab, initialize the environment,
-launch the Gradio interface, and verify that the application is ready to accept MRI inputs.
+## 3. Install dependencies and launch
 
-    Current delivery artifact
-    Use Step5_Flexible_Medical_AI_Gradio_App_v2_Image_Fix.ipynb as the application notebook. Do not use earlier
-    development versions unless a project maintainer explicitly requests them.
-
-2. Prerequisites
-     A Google account with access to Google Colab.
-     A modern desktop browser with a stable internet connection.
-     The supplied application notebook (.ipynb).
-     An authorized MRI input archive or sample dataset in one of the supported formats.
-     Sufficient Colab runtime memory for the selected MRI volume. GPU is not required for the current
-      visualization and mask-comparison workflow, although runtime performance depends on available
-      resources.
-
-3. Open the notebook
-1. Open https://colab.research.google.com/.
-2. Choose File > Upload notebook and select Step5_Flexible_Medical_AI_Gradio_App_v2_Image_Fix.ipynb.
-3. Confirm that the notebook displays one main executable code cell beneath its introductory instructions.
-4. If a previous Gradio session is running, select Runtime > Disconnect and delete runtime, then reconnect
-    before launching the new version.
-
-4. Run setup and launch Gradio
-1. Run the single executable cell from top to bottom.
+1. Run the main executable cell from top to bottom.
 2. The cell checks for required Python packages and installs missing packages.
+3. Wait for the setup-complete message.
+4. The application launches with public sharing disabled by default.
 
-                                                                                                Project documentation • 1
-<PARSED TEXT FOR PAGE: 2 / 3>
-MEDICAL AI / PROJECT DOCUMENTATION
+### Accessing the Gradio interface
 
-3. Wait for the console message indicating that setup is complete and the Gradio application is launching.
-4. Open the local Gradio address shown in the Colab output when running in a local environment. In hosted Colab, browser access may require a temporary public Gradio URL.
-5. Public sharing is disabled by default. To enable it, explicitly set `ENABLE_PUBLIC_GRADIO_SHARE = True` in the application cell before running. Do this only for approved, de-identified or synthetic demo data and only when you accept that anyone with the link may be able to access the running interface.
-6. Keep the Colab runtime active while using the interface. Stopping the runtime terminates the session.
+In a local Python environment, open the local Gradio URL printed in the console.
 
-    Public share link warning
-    A Gradio share URL is temporary and is not an authenticated production service. Never process identifiable or confidential patient data through a public share link.
+Hosted Google Colab may require a temporary public Gradio URL for browser access. To enable it, change this setting in the application code cell before running:
 
-5. Dependencies
-The notebook installs missing dependencies automatically. The main libraries used by the application are:
+```python
+ENABLE_PUBLIC_GRADIO_SHARE = True
+```
 
-    Library                                                    Purpose
+**Only enable public sharing for synthetic or approved, de-identified demonstration data.** Anyone who obtains the temporary share URL may be able to access the running interface. The URL is temporary and is not an authenticated production service. Never upload identifiable or confidential patient data through a public share link.
 
-                                                               Browser-based interface, upload controls, results tabs and
-    Gradio
-                                                               downloads.
+Keep the Colab runtime active while using the interface. Stopping the runtime terminates the session.
 
-    NiBabel                                                    Read and write NIfTI medical imaging volumes.
+## 4. Dependencies
 
-    NumPy / pandas                                             Numerical operations and measurement tables.
+The application installs its core dependencies when they are missing. The repository-level `requirements.txt` includes libraries used across the notebooks.
 
-    Matplotlib                                                 Orthogonal MRI views, overlays, charts and PDF figures.
+| Library | Purpose |
+|---|---|
+| Gradio | Web interface, upload controls, results tabs and downloads |
+| NiBabel | Read and write NIfTI volumes and affine metadata |
+| NumPy / pandas | Numerical operations, masks and measurement tables |
+| Matplotlib | Orthogonal MRI views, overlays, charts and report figures |
+| Plotly | Interactive 3D visualization |
+| SciPy | Morphology, connected components and distance transforms |
+| scikit-image | Marching Cubes surface extraction |
+| Pillow | Read 2D image slices and export RGB previews |
+| ReportLab | Generate PDF reports |
+| SimpleITK / pydicom | Used by the separate DICOM reconstruction notebook |
 
-    Plotly                                                     Interactive 3D mesh visualization.
+Install the repository dependencies in a compatible Python environment with:
 
-                                                               Connected-component analysis, morphology and distance
-    SciPy
-                                                               transforms.
+```bash
+pip install -r requirements.txt
+```
 
-    scikit-image                                               Marching Cubes surface extraction.
+Dependency versions are currently unpinned. Pin and re-test versions before a reproducible release.
 
-                                                               Read common 2D image slice formats and export RGB preview
-    Pillow
-                                                               images.
+## 5. Confirm the application is ready
 
-    ReportLab                                                  Generate PDF analysis reports.
+- The Gradio page loads and displays the Medical AI title and supported input descriptions.
+- The upload control accepts the intended file type.
+- The modality selector is visible for UCSF NIfTI inputs.
+- Pixel-spacing and slice-spacing fields are available for ordinary 2D image stacks.
+- The results tabs appear: **Input Validation**, **MRI Reconstruction**, **3D Visualization**, **Temporal Metrics**, and **Reports & Downloads**.
 
-6. Confirm the app is ready
-      The Gradio page loads and shows the Medical AI title and supported input descriptions.
-      The upload control accepts the intended file type.
-      The modality selector is visible for UCSF NIfTI inputs.
-      The optional pixel-spacing and slice-spacing fields are visible for 2D image stacks.
-      The results tabs are visible: Input Validation, MRI Reconstruction, 3D Visualization, Temporal Metrics, and
-       Reports & Downloads.
+## 6. Troubleshooting
 
-                                                                                                    Project documentation • 2
-<PARSED TEXT FOR PAGE: 3 / 3>
-MEDICAL AI / PROJECT DOCUMENTATION
+| Symptom | Suggested action |
+|---|---|
+| No Gradio URL appears | Check the Colab output for package-installation or launch errors. In hosted Colab, enable the public share option only for approved de-identified or synthetic demo data. |
+| An old interface appears | Disconnect/delete the old runtime and launch the current notebook in a fresh runtime. |
+| Upload is rejected | Check that the archive contains one supported profile and uses the expected filenames and file formats. |
+| A modality is unavailable | The app uses FLAIR if the requested modality pair is not present at both timepoints. |
+| Downloads are missing | Check the Reports & Downloads tab and Colab output for a post-processing or file-serving error. |
+| A 2D stack has unknown scale | Enter correct pixel and slice spacing from source metadata. Do not guess these values. |
 
-7. Troubleshooting
- Symptom                                                 Recommended action
+## 7. Reproducibility
 
-                                                         Check the Colab output for package installation or launch
- Gradio link does not appear
-                                                         errors. Re-run the cell after resolving the reported error.
-
-                                                         Disconnect/delete the old runtime and run the latest notebook
- Old interface still appears
-                                                         in a fresh runtime.
-
-                                                         Confirm the archive contains one patient or one slice series
- Upload is rejected
-                                                         and uses supported filenames/formats.
-
-                                                         The app uses FLAIR if the selected modality pair is not present
- A modality is unavailable
-                                                         at both timepoints.
-
-                                                         Check the Reports & Downloads tab and the Colab server
- Downloads do not appear                                 output. Confirm the processing summary reports successful
-                                                         completion.
-
-                                                         Enter accurate pixel and slice spacing from the source
- 2D reconstruction has unknown scale
-                                                         metadata. Do not guess these values.
-
-8. Reproducibility and runtime reset
-For a clean demonstration, start from a fresh runtime, open the latest notebook, run its one executable cell,
-and upload one input profile. Avoid running multiple copies of the app in the same runtime.
-
-                                                                                               Project documentation • 3
+For a clean demonstration, start a fresh runtime, open the current application notebook, run its executable cell, and upload one input profile. Avoid running multiple copies of the app in the same runtime.
