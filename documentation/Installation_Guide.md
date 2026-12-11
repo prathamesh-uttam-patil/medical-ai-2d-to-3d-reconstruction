@@ -48,15 +48,12 @@ launch the Gradio interface, and verify that the application is ready to accept 
 MEDICAL AI / PROJECT DOCUMENTATION
 
 3. Wait for the console message indicating that setup is complete and the Gradio application is launching.
-4. Open the generated Gradio link. The share link is temporary and is associated with the active Colab
-   runtime.
-5. Keep the Colab runtime active while using the interface. Stopping the runtime terminates the hosted
-   session.
+4. Open the local Gradio address shown in the Colab output when running in a local environment. In hosted Colab, browser access may require a temporary public Gradio URL.
+5. Public sharing is disabled by default. To enable it, explicitly set `ENABLE_PUBLIC_GRADIO_SHARE = True` in the application cell before running. Do this only for approved, de-identified or synthetic demo data and only when you accept that anyone with the link may be able to access the running interface.
+6. Keep the Colab runtime active while using the interface. Stopping the runtime terminates the session.
 
-    Temporary share link
-    The notebook uses Gradio share mode for demonstration access. Treat the generated link as temporary access to the
-    running app, not as a permanent, authenticated production deployment. Do not process identifiable patient data
-    through an unapproved public link.
+    Public share link warning
+    A Gradio share URL is temporary and is not an authenticated production service. Never process identifiable or confidential patient data through a public share link.
 
 5. Dependencies
 The notebook installs missing dependencies automatically. The main libraries used by the application are:
