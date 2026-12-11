@@ -18,7 +18,7 @@
 
 1. Open [Google Colab](https://colab.research.google.com/).
 2. Select **File → Upload notebook**.
-3. Upload `application/experimental/Flexible_Medical_AI_Gradio_App_v2_Image_Fix.ipynb) from this repository.
+3. Upload `application/experimental/Flexible_Medical_AI_Gradio_App_v2_Image_Fix.ipynb` from this repository.
 4. Confirm that the notebook has an introductory Markdown cell and one main executable cell.
 5. For a clean run, disconnect and delete any prior Colab runtime before launching this version.
 
@@ -60,13 +60,13 @@ The application installs its core dependencies when they are missing. The reposi
 | ReportLab | Generate PDF reports |
 | SimpleITK / pydicom | Used by the separate DICOM reconstruction notebook |
 
-Install the repository dependencies in a compatible Python environment with:
+Install the repository dependencies in a Python 3.12+ environment with:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Dependency versions are currently unpinned. Pin and re-test versions before a reproducible release.
+Direct dependency versions are pinned in `requirements.txt`. The current pins target Python 3.12+. Transitive dependencies are still resolved by pip, so the file is not a hash-locked environment.
 
 ## 5. Confirm the application is ready
 
