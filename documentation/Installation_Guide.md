@@ -90,3 +90,24 @@ Direct dependency versions are pinned in `requirements.txt`. The current pins ta
 ## 7. Reproducibility
 
 For a clean demonstration, start a fresh runtime, open the current application notebook, run its executable cell, and upload one input profile. Avoid running multiple copies of the app in the same runtime.
+
+## 8. Run the Python application locally
+
+The repository also includes `application/medical_ai_app.py`, an executable Python runner extracted from the current Gradio notebook.
+
+1. Use Python 3.12 or newer.
+2. From the repository root, install the pinned direct dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+3. Launch the app:
+
+```bash
+python application/medical_ai_app.py
+```
+
+4. Open the local Gradio URL printed in the terminal. Public sharing is disabled by default.
+
+The app writes outputs to `Medical_AI_Flexible_Results/` under the current working directory. Set the `MEDICAL_AI_OUTPUT_DIR` environment variable to choose another location. The Python runner and Colab notebook currently contain mirrored application logic; keep them synchronized when making future changes.
