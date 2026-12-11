@@ -1,14 +1,14 @@
-# Shared dependencies for the project notebooks and Gradio app.
-# Google Colab-specific setup may install additional environment packages.
-gradio
-nibabel
-numpy
-pandas
-matplotlib
-plotly
-scipy
-scikit-image
-pillow
-reportlab
-SimpleITK
-pydicom
+# Direct dependencies pinned for Python 3.12+.
+# Transitive dependencies are resolved by pip; this is not a hash-locked environment.
+gradio==6.33.0
+nibabel==5.5.0
+numpy==2.5.5
+pandas==3.1.2
+matplotlib==3.11.2
+plotly==7.2.0
+scipy==1.18.1
+scikit-image==0.26.0
+Pillow==13.0.0
+reportlab==5.1.3
+SimpleITK==2.5.8
+pydicom==3.0.2
