@@ -10,7 +10,7 @@ A small automated suite now runs through GitHub Actions on pushes and pull reque
 | `test_temporal.py` | Change-map codes 0–4, counts and invalid inputs |
 | `test_geometry.py` | Centroid conversion through an affine and empty masks |
 | `test_io.py` | Safe ZIP extraction, path traversal rejection and corrupt ZIP handling |
-| `test_notebook_structure.py` | Notebook JSON structure and absence of saved cell outputs |
+| `test_notebook_structure.py` | Notebook JSON structure and absence of saved cell outputs |\n| `test_source_syntax.py` | Python AST parsing for files under `src/` and the application runner |
 
 Run locally with Python 3.12+:
 
