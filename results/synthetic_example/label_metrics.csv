@@ -1,0 +1,5 @@
+label,label_name,timepoint1_voxels,timepoint2_voxels,intersection_voxels,union_voxels,timepoint1_volume_cm3,timepoint2_volume_cm3,volume_difference_cm3,dice,jaccard
+1,Tumor necrosis,0,0,0,0,0.000,0.000,0.000,N/A,N/A
+2,Edema,6,6,4,8,0.006,0.006,0.000,0.666667,0.500000
+3,Enhancing tumor,2,3,2,3,0.002,0.003,0.001,0.800000,0.666667
+4,Resection cavity,3,4,2,5,0.003,0.004,0.001,0.571429,0.400000
