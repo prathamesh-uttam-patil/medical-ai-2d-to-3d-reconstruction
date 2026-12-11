@@ -1,15 +1,37 @@
 # Validation and test checklist
 
-There is no automated unit-test suite or CI workflow in this repository yet. The following is the manual acceptance matrix required before describing the app as fully validated.
+## Automated unit tests
 
-## Input-profile acceptance matrix
+A small automated suite now runs through GitHub Actions on pushes and pull requests. It tests the reusable source utilities, not the entire Gradio application.
+
+| Test file | Coverage |
+|---|---|
+| `test_metrics.py` | Dice, Jaccard, empty-mask behavior, mask volume and input validation |
+| `test_temporal.py` | Change-map codes 0–4, counts and invalid inputs |
+| `test_geometry.py` | Centroid conversion through an affine and empty masks |
+| `test_io.py` | Safe ZIP extraction, path traversal rejection and corrupt ZIP handling |
+| `test_notebook_structure.py` | Notebook JSON structure and absence of saved cell outputs |
+
+Run locally with Python 3.12+:
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pip install --no-deps -e .
+python -m pytest -q
+```
+
+The workflow is defined in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). Check the GitHub **Actions** tab for the actual result of each run; do not assume a run passed merely because the workflow file exists.
+
+## Manual end-to-end acceptance matrix
+
+The following application checks remain separate from the automated core tests.
 
 | Profile | Test input | Expected behavior | Current status |
 |---|---|---|---|
-| Longitudinal UCSF ZIP with masks | Authorized, de-identified case with both timepoints and masks | Validate required files and geometry; calculate mask-derived label volumes and overlap metrics; produce visualizations/report | One prior case was run through the earlier Step 1–4 notebooks; final flexible app still needs end-to-end acceptance |
-| FLAIR-only longitudinal ZIP | Archive with two FLAIR timepoints and subtraction image, no masks | Display image comparison; do not show mask-derived tumor volumes, Dice/Jaccard, or label-change maps | Archive contents inspected; latest app runtime acceptance pending |
-| Single 3D NIfTI | A small de-identified or synthetic 3D NIfTI volume | Load geometry, show orthogonal views and 3D intensity visualization | Pending |
-| 2D image slice stack | Authorized test series with known slice order and spacing | Validate consistent dimensions, naturally order file names, reconstruct volume and indicate units correctly | Pending |
+| Longitudinal UCSF ZIP with masks | Authorized, de-identified case with both timepoints and masks | Validate required files and geometry; calculate mask-derived label volumes and overlap metrics; produce visualizations/report | Earlier Step 1–4 notebooks were run on one case; final flexible app still needs end-to-end acceptance |
+| FLAIR-only longitudinal ZIP | Archive with two FLAIR timepoints and subtraction image, no masks | Display image comparison; omit mask-derived tumor volumes, Dice/Jaccard and label-change maps | Archive contents inspected; latest app runtime acceptance pending |
+| Single 3D NIfTI | Small de-identified or synthetic 3D NIfTI volume | Load geometry, show orthogonal views and 3D intensity visualization | Pending |
+| 2D image slice stack | Authorized test series with known slice order and spacing | Validate dimensions and order, reconstruct volume and indicate units correctly | Pending |
 
 ## Output checks
 
@@ -21,19 +43,18 @@ There is no automated unit-test suite or CI workflow in this repository yet. The
 - [ ] Voxel-based measurements are not labelled as mm or cm³.
 - [ ] Centroid and surface-distance values are qualified by registration status.
 - [ ] Missing masks cause mask-derived metrics to be omitted, not fabricated.
-- [ ] Application runs in a clean Colab runtime without relying on stale files from a prior run.
+- [ ] Application runs in a clean Colab runtime without relying on stale files.
 
 ## Security and robustness checks
 
-- [ ] ZIP path traversal entries are rejected before extraction.
-- [ ] Invalid/corrupt archives are rejected with a clear error.
+The automated ZIP utility tests reject path-traversal and symlink entries. Additional app-level checks are still required:
+
+- [ ] Invalid archives are rejected with a clear error.
 - [ ] Archives containing no supported image files are rejected.
 - [ ] Multiple patient/case archives are not mixed.
 - [ ] Public Gradio sharing remains disabled unless explicitly enabled by the operator.
 - [ ] Only de-identified or synthetic data are used in public demonstrations.
 
-## CI / automation
+## Test scope and limitations
 
-When processing code is extracted into importable Python modules, add automated tests for filename/profile detection, geometry validation, label-volume calculations, overlap metrics, change-map mapping, and ZIP extraction safety. Add a GitHub Actions workflow to run those tests and a notebook JSON/syntax smoke test on each pull request.
-
-Do not add a green CI badge or claim automated tests pass until the workflow exists and has actually run.
+A passing CI run proves only that the tests in this repository passed in the configured Python 3.12 environment. It does not demonstrate clinical validity, anatomical registration, or full Gradio end-to-end functionality.
