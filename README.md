@@ -6,21 +6,20 @@ Research/education prototype exploring volumetric MRI reconstruction, 3D visuali
 
 ## Project at a glance
 
-The project brings together Google Colab notebooks and a Gradio interface for:
-- Loading and validating MRI volumes and their spatial metadata.
+The project brings together Google Colab notebooks, a Python/Gradio application and reusable Python utilities for:
+- Loading and validating MRI volumes and spatial metadata.
 - Reconstructing 3D representations from volumetric MRI data and ordered 2D image slices.
 - Viewing orthogonal image planes and 3D visualizations.
 - Comparing compatible longitudinal segmentation masks.
 - Calculating descriptive label volumes, overlap scores, centroid and morphology measurements where inputs permit.
 - Visualizing temporal label changes and exporting reports.
 
-## Current application
+## Application entry points
 
-The latest flexible Gradio application notebook is:
+- **Python runner:** `application/medical_ai_app.py`
+- **Google Colab notebook:** `application/experimental/Flexible_Medical_AI_Gradio_App_v2_Image_Fix.ipynb`
 
-`application/medical_ai_app.py` (Python runner)\n\n`application/experimental/Flexible_Medical_AI_Gradio_App_v2_Image_Fix.ipynb` (Colab notebook)
-
-It is intentionally marked **experimental**. The app remains **experimental**. Its notebook version received a syntax check and an RGB PNG preview-export smoke test, but the consolidated app still needs end-to-end testing for all supported input profiles. The Python runner is an extracted mirror of the notebook's executable cell; CI checks its syntax, not full runtime behavior.
+The flexible application is **experimental**. Its notebook version received a syntax check and an RGB PNG preview-export smoke test, but the consolidated app still needs end-to-end testing for all supported input profiles. The Python runner is an extracted mirror of the notebook's executable cell; CI checks its syntax, not full runtime behavior. Keep these two application copies synchronized when changing application logic.
 
 ## Input profiles represented in the application
 
@@ -39,13 +38,17 @@ It is intentionally marked **experimental**. The app remains **experimental**. I
 | 3 | Enhancing tumor |
 | 4 | Resection cavity |
 
-The application compares the supplied UCSF segmentation masks. It does not generate these labels.
+The application compares supplied UCSF segmentation masks. It does not generate these labels.
 
 ## Repository layout
 
 ```text
 .
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── application/
+│   ├── medical_ai_app.py
 │   └── experimental/
 │       └── Flexible_Medical_AI_Gradio_App_v2_Image_Fix.ipynb
 ├── architecture/
@@ -61,36 +64,62 @@ The application compares the supplied UCSF segmentation masks. It does not gener
 │   ├── 03_UCSF_3D_Temporal_Visualization.ipynb
 │   └── 04_UCSF_Automated_Patient_Report.ipynb
 ├── results/
-│   └── README.md
+│   ├── README.md
+│   └── synthetic_example/
+├── src/
+│   └── medical_ai/
+│       ├── geometry.py
+│       ├── io.py
+│       ├── metrics.py
+│       └── temporal.py
 ├── tests/
-│   └── README.md
+│   ├── test_geometry.py
+│   ├── test_io.py
+│   ├── test_metrics.py
+│   ├── test_notebook_structure.py
+│   ├── test_source_syntax.py
+│   └── test_temporal.py
 ├── REFERENCES.md
-├── requirements.txt
-└── .gitignore
+├── pyproject.toml
+├── requirements-dev.txt
+└── requirements.txt
 ```
 
 ## Quick start
 
-1. Open the relevant notebook from this repository in Google Colab.
-2. Read the notebook's input requirements and limitations before uploading data.
-3. Run cells in order. The one-cell analysis/application notebooks install their required packages when executed.
+### Run in Google Colab
+
+1. Open the notebook you need from the links below.
+2. Read its input requirements and limitations before uploading data.
+3. Run cells in order.
 4. Upload only data that you are authorized to process.
 5. Review geometry and validation messages before interpreting measurements.
 
-For a detailed application walkthrough, see [documentation/User_Manual.md](documentation/User_Manual.md). For environment setup, see [documentation/Installation_Guide.md](documentation/Installation_Guide.md).
+### Run the Gradio application locally
 
-## The source entry point\n\nRun the executable app script with `python application/medical_ai_app.py`. The reusable core utilities are under `src/medical_ai/`; the app script is an extracted runner and still contains its own self-contained processing functions.\n\n## Python source package and tests
+Use Python 3.12+ from the repository root:
 
-Reusable, unit-tested core utilities are available under `src/medical_ai/`:
+```bash
+python -m pip install -r requirements.txt
+python application/medical_ai_app.py
+```
+
+The app writes to `Medical_AI_Flexible_Results/` under the current working directory by default. Set `MEDICAL_AI_OUTPUT_DIR` to choose another output directory. Public Gradio sharing is disabled by default.
+
+For a detailed walkthrough, see [documentation/User_Manual.md](documentation/User_Manual.md). For setup details, see [documentation/Installation_Guide.md](documentation/Installation_Guide.md).
+
+## Python source package and tests
+
+Reusable core utilities are available under `src/medical_ai/`:
 
 - `metrics.py`: Dice, Jaccard and mask-volume calculations.
 - `temporal.py`: temporal change-map codes and voxel counts.
 - `geometry.py`: mask centroid transformed through a 4×4 affine.
 - `io.py`: safe ZIP extraction with path-traversal and symlink checks.
 
-These source utilities form a reusable core layer. The Colab notebooks remain self-contained at this stage; the full Gradio app and notebook pipeline have not yet been refactored to import every helper from this package.
+These utilities form a reusable core layer. The Colab notebooks remain self-contained at this stage; the full Gradio app and notebook pipeline have not yet been refactored to import every helper from this package.
 
-Run the automated suite in Python 3.12+:
+Install the Python 3.12+ development environment and run the tests:
 
 ```bash
 python -m pip install -r requirements-dev.txt
@@ -98,7 +127,7 @@ python -m pip install --no-deps -e .
 python -m pytest -q
 ```
 
-GitHub Actions runs the same suite on pushes and pull requests. These tests cover the core utilities and notebook file structure; they do **not** replace end-to-end acceptance testing of all four Gradio input profiles.
+GitHub Actions runs the suite on pushes and pull requests. The tests cover the reusable core and notebook/source file structure; they do **not** replace end-to-end acceptance testing of all four Gradio input profiles.
 
 ## Open notebooks in Google Colab
 
@@ -111,13 +140,17 @@ GitHub Actions runs the same suite on pushes and pull requests. These tests cove
 | Automated analysis report | [Open in Colab](https://colab.research.google.com/github/prathamesh-uttam-patil/medical-ai-2d-to-3d-reconstruction/blob/main/notebooks/04_UCSF_Automated_Patient_Report.ipynb) |
 | Flexible Gradio app (experimental) | [Open in Colab](https://colab.research.google.com/github/prathamesh-uttam-patil/medical-ai-2d-to-3d-reconstruction/blob/main/application/experimental/Flexible_Medical_AI_Gradio_App_v2_Image_Fix.ipynb) |
 
+## Sample outputs
+
+The [synthetic example folder](results/synthetic_example/) contains CSV and JSON output examples generated from constructed mask counts. These are not real scans, patient cases, or outputs from a clinical study.
+
 ## Data and provenance
 
 The development workflow has used:
 - Medical Segmentation Decathlon (MSD), Task01 BrainTumour, for multi-modal MRI workflow development.
 - UCSF Adult Longitudinal Post-Treatment Diffuse Glioma MRI for longitudinal analysis workflow development.
 
-Do **not** commit raw medical datasets, patient-specific scan archives, segmentation masks, or identifiable reports. Obtain data from the official dataset providers and follow their terms, permissions, and citation requirements. This repository intentionally excludes all such data.
+Do **not** commit raw medical datasets, patient-specific scan archives, segmentation masks, or identifiable reports. Obtain data from the official dataset providers and follow their terms, permissions, and citation requirements. This repository intentionally excludes all such data. Dataset citations and access notes are in [REFERENCES.md](REFERENCES.md).
 
 ## Interpretation and validation limits
 
@@ -133,18 +166,13 @@ Do **not** commit raw medical datasets, patient-specific scan archives, segmenta
 - One inspected UCSF longitudinal case: earlier execution of temporal analysis, morphometry, 3D temporal visualization, and report generation was completed.
 - A second inspected UCSF archive contained only two FLAIR timepoints and a FLAIR subtraction volume, without segmentation masks or the other MRI modalities. That archive supports FLAIR-level image comparison only.
 - Latest flexible application: syntax and preview-export smoke tests completed; end-to-end acceptance testing for all four input profiles remains outstanding.
+- Automated CI covers the reusable core utilities and notebook/source structure. It does not validate the full Gradio application or clinical use.
 
-See [documentation/Technical_Documentation.md](documentation/Technical_Documentation.md) for processing details and known limitations. See [architecture/README.md](architecture/README.md) for the system and processing diagrams, [tests/README.md](tests/README.md) for automated and manual validation details, [results/synthetic_example/](results/synthetic_example/) for illustrative synthetic outputs, and [REFERENCES.md](REFERENCES.md) for dataset citations and access terms.
+See [documentation/Technical_Documentation.md](documentation/Technical_Documentation.md) for processing details and known limitations. See [architecture/README.md](architecture/README.md) for the architecture diagrams and [tests/README.md](tests/README.md) for automated and manual validation details.
 
 ## Dependencies
 
-Install with:
-
-```bash
-pip install -r requirements.txt
-```
-
-The direct application and notebook dependencies are pinned in `requirements.txt` for Python 3.12+. Transitive dependencies are still resolved by pip, so this is not a hash-locked environment. The self-contained notebooks also use these direct pins when they need to install missing packages.
+Direct dependencies are pinned in `requirements.txt` for Python 3.12+. Transitive dependencies are still resolved by pip, so this is not a hash-locked environment. Notebook installer cells use the same direct package pins when installing missing packages.
 
 ## Privacy and security
 
@@ -156,6 +184,10 @@ The direct application and notebook dependencies are pinned in `requirements.txt
 ## License
 
 No software license is declared yet. A license should be added only after confirming code ownership and the licensing status of every included asset. Dataset licenses remain separate from the project code.
+
+## Suggested GitHub topics
+
+`medical-imaging`, `mri`, `nifti`, `3d-reconstruction`, `python`, `gradio`, `image-processing`, `longitudinal-analysis`
 
 ## Acknowledgements
 
