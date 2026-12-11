@@ -79,6 +79,17 @@ The application compares the supplied UCSF segmentation masks. It does not gener
 
 For a detailed application walkthrough, see [documentation/User_Manual.md](documentation/User_Manual.md). For environment setup, see [documentation/Installation_Guide.md](documentation/Installation_Guide.md).
 
+## Open notebooks in Google Colab
+
+| Workflow | Notebook |
+|---|---|
+| General 2D-to-3D / DICOM reconstruction | [Open in Colab](https://colab.research.google.com/github/prathamesh-uttam-patil/medical-ai-2d-to-3d-reconstruction/blob/main/notebooks/00_2D_to_3D_Reconstruction.ipynb) |
+| UCSF temporal analysis | [Open in Colab](https://colab.research.google.com/github/prathamesh-uttam-patil/medical-ai-2d-to-3d-reconstruction/blob/main/notebooks/01_UCSF_Temporal_Analysis.ipynb) |
+| Advanced temporal morphometry | [Open in Colab](https://colab.research.google.com/github/prathamesh-uttam-patil/medical-ai-2d-to-3d-reconstruction/blob/main/notebooks/02_UCSF_Advanced_Temporal_Morphometry.ipynb) |
+| 3D temporal visualization | [Open in Colab](https://colab.research.google.com/github/prathamesh-uttam-patil/medical-ai-2d-to-3d-reconstruction/blob/main/notebooks/03_UCSF_3D_Temporal_Visualization.ipynb) |
+| Automated analysis report | [Open in Colab](https://colab.research.google.com/github/prathamesh-uttam-patil/medical-ai-2d-to-3d-reconstruction/blob/main/notebooks/04_UCSF_Automated_Patient_Report.ipynb) |
+| Flexible Gradio app (experimental) | [Open in Colab](https://colab.research.google.com/github/prathamesh-uttam-patil/medical-ai-2d-to-3d-reconstruction/blob/main/application/experimental/Flexible_Medical_AI_Gradio_App_v2_Image_Fix.ipynb) |
+
 ## Data and provenance
 
 The development workflow has used:
@@ -127,4 +138,4 @@ No software license is declared yet. A license should be added only after confir
 
 ## Acknowledgements
 
-Please cite the official MSD Task01 BrainTumour and UCSF longitudinal MRI dataset publications and access pages used in your study. Exact release-specific citation details should be confirmed against the source dataset documentation before a formal release.
+Dataset publications, official access pages, and current data-use notes are collected in [REFERENCES.md](REFERENCES.md). Cite the specific dataset task/release used in any report or presentation.
