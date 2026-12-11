@@ -1,0 +1,5 @@
+# Reproducible direct dependencies for the app and notebooks (Python 3.12+).
+-r requirements.txt
+
+# Test runner
+pytest==9.2.0
