@@ -1,3 +1,5 @@
+# Shared dependencies for the project notebooks and Gradio app.
+# Google Colab-specific setup may install additional environment packages.
 gradio
 nibabel
 numpy
@@ -8,3 +10,5 @@ scipy
 scikit-image
 pillow
 reportlab
+SimpleITK
+pydicom
