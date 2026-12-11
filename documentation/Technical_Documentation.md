@@ -216,7 +216,7 @@ MEDICAL AI / PROJECT DOCUMENTATION
 
 11. Runtime and deployment
 The delivered notebook is designed for Google Colab. It installs missing Python packages and launches Gradio
-with a temporary share link. The output directory is configured as an allowed Gradio file-serving path so that
+with public sharing disabled by default. Public sharing can be explicitly enabled for approved, de-identified or synthetic demonstrations only. The output directory is configured as an allowed Gradio file-serving path so that
 generated report and ZIP artifacts can be downloaded. A persistent, authenticated, privacy-controlled
 deployment is outside the current notebook workflow and requires separate infrastructure and security work.
 
@@ -224,12 +224,12 @@ deployment is outside the current notebook workflow and requires separate infras
  Area                                                   Status / note
 
                                                         A previous integrated build produced a report and
- Patient 100001 analysis                                quantitative outputs. Re-run the latest flexible notebook to
+ Previously inspected longitudinal case                                quantitative outputs. Re-run the latest flexible notebook to
                                                         validate the final consolidated version.
 
                                                         Archive inspection confirmed two FLAIR timepoints and a
                                                         subtraction volume, but no segmentation masks or T1/T1ce/T2
- Patient 100002 profile
+ FLAIR-only archive profile
                                                         pairs. The intended profile is FLAIR-only. End-to-end
                                                         acceptance of the latest flexible notebook remains required.
 
