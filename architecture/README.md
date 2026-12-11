@@ -57,6 +57,10 @@ flowchart TD
     N --> O
 ```
 
+## Reusable Python source layer
+
+The initial reusable package is under `src/medical_ai/`. It provides tested functions for mask overlap and volume calculations, temporal change codes, affine-based centroids, and safe ZIP extraction. These utilities are an extracted/tested core layer; the standalone notebooks and experimental Gradio cell have not yet been fully refactored to call every package function.
+
 ## Processing modules
 
 | Module | Responsibility | Important constraint |
